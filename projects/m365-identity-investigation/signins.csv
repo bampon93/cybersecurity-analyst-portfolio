@@ -1,0 +1,7 @@
+Timestamp,UserPrincipalName,IPAddress,Resource,Result,AuthenticationRequirement,Device,Scenario
+2026-11-21T09:00:00Z,alex.taylor@example.invalid,203.0.113.55,Microsoft 365,Failure,Unknown,Unregistered,Repeated synthetic failures
+2026-11-21T09:01:00Z,alex.taylor@example.invalid,203.0.113.55,Microsoft 365,Failure,Unknown,Unregistered,Repeated synthetic failures
+2026-11-21T09:02:00Z,alex.taylor@example.invalid,203.0.113.55,Microsoft 365,Failure,Unknown,Unregistered,Repeated synthetic failures
+2026-11-21T09:03:00Z,alex.taylor@example.invalid,203.0.113.55,Microsoft 365,Failure,Unknown,Unregistered,Repeated synthetic failures
+2026-11-21T09:05:00Z,alex.taylor@example.invalid,203.0.113.55,Microsoft 365,Success,Unknown,Unregistered,Synthetic success after failures
+2026-11-21T08:40:00Z,alex.taylor@example.invalid,192.0.2.40,Microsoft 365,Success,MultifactorAuthentication,Managed device,Fictional baseline event
