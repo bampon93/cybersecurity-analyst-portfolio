@@ -8,7 +8,7 @@ if (-not (Test-Path -LiteralPath $InputPath -PathType Leaf)) {
     throw "Input CSV not found: $InputPath"
 }
 
-$rows = Import-Csv -LiteralPath $InputPath
+$rows = @(Import-Csv -LiteralPath $InputPath)
 $requiredColumns = @('Timestamp', 'EventID', 'Computer', 'Account', 'IpAddress', 'Activity')
 $availableColumns = @()
 if ($rows.Count -gt 0) {
@@ -19,7 +19,7 @@ if ($missingColumns.Count -gt 0) {
     throw "CSV is missing required columns: $($missingColumns -join ', ')"
 }
 
-foreach ($row in $rows) {
+$timeline = foreach ($row in $rows) {
     $parsedTime = [DateTimeOffset]::Parse(
         $row.Timestamp,
         [Globalization.CultureInfo]::InvariantCulture
@@ -44,4 +44,6 @@ foreach ($row in $rows) {
         IpAddress = $row.IpAddress
         Activity  = $row.Activity
     }
-} | Sort-Object -Property Timestamp
+}
+
+$timeline | Sort-Object -Property Timestamp
