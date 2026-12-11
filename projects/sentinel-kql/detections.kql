@@ -1,0 +1,44 @@
+// Detection 1: repeated failed logons by account, source, host, and ten-minute window.
+SecurityEvent
+| where TimeGenerated > ago(7d)
+| where EventID == 4625
+| summarize
+    FailedAttempts = count(),
+    FirstFailure = min(TimeGenerated),
+    LastFailure = max(TimeGenerated),
+    Workstations = make_set(Computer, 5)
+  by Account, IpAddress, bin(TimeGenerated, 10m)
+| where FailedAttempts >= 5
+| project TimeGenerated, Account, IpAddress, FailedAttempts, FirstFailure, LastFailure, Workstations
+| order by FailedAttempts desc
+
+// Detection 2: successful logon within 30 minutes after five or more failures.
+// Validate Account, IpAddress, and Computer mappings for the connected data source.
+let FailedBursts =
+    SecurityEvent
+    | where TimeGenerated > ago(7d)
+    | where EventID == 4625
+    | summarize
+        FailedAttempts = count(),
+        FirstFailure = min(TimeGenerated),
+        LastFailure = max(TimeGenerated)
+      by Account, IpAddress, Computer, bin(TimeGenerated, 10m)
+    | where FailedAttempts >= 5;
+let SuccessfulLogons =
+    SecurityEvent
+    | where TimeGenerated > ago(7d)
+    | where EventID == 4624
+    | project Account, IpAddress, Computer, SuccessTime = TimeGenerated, LogonType;
+FailedBursts
+| join kind=inner SuccessfulLogons on Account, IpAddress, Computer
+| where SuccessTime between (LastFailure .. LastFailure + 30m)
+| project Account, IpAddress, Computer, FailedAttempts, FirstFailure, LastFailure, SuccessTime, LogonType
+| order by SuccessTime desc
+
+// Detection 3: account creation, group-membership change, and log clearing.
+// Correlate with the initiating account, change approvals, and endpoint telemetry.
+SecurityEvent
+| where TimeGenerated > ago(7d)
+| where EventID in (1102, 4720, 4732, 4728)
+| project TimeGenerated, Computer, EventID, Activity, Account, SubjectAccount, TargetAccount, IpAddress
+| order by TimeGenerated desc
