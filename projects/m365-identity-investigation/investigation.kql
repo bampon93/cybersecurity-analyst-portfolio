@@ -1,0 +1,37 @@
+// Repeated unsuccessful sign-ins grouped by user and address.
+// Confirm SigninLogs schema, result codes, and time zone for the connected tenant.
+SigninLogs
+| where TimeGenerated > ago(7d)
+| where ResultType != "0"
+| summarize
+    FailureCount = count(),
+    FirstFailure = min(TimeGenerated),
+    LastFailure = max(TimeGenerated),
+    Apps = make_set(AppDisplayName, 5),
+    Devices = make_set(DeviceDetail.deviceDisplayName, 5)
+  by UserPrincipalName, IPAddress
+| where FailureCount >= 5
+| order by FailureCount desc
+
+// Review successful sign-ins for accounts with a recent failure burst.
+// This is a broad review query; add local context before alerting.
+let FailedUsers =
+    SigninLogs
+    | where TimeGenerated > ago(7d)
+    | where ResultType != "0"
+    | summarize Failures = count(), LastFailure = max(TimeGenerated) by UserPrincipalName, IPAddress
+    | where Failures >= 5;
+SigninLogs
+| where TimeGenerated > ago(7d)
+| where ResultType == "0"
+| join kind=inner FailedUsers on UserPrincipalName, IPAddress
+| where TimeGenerated between (LastFailure .. LastFailure + 30m)
+| project TimeGenerated, UserPrincipalName, IPAddress, AppDisplayName, ConditionalAccessStatus, AuthenticationRequirement, Failures
+| order by TimeGenerated desc
+
+// Review privileged role and service-principal credential changes.
+AuditLogs
+| where TimeGenerated > ago(7d)
+| where ActivityDisplayName has_any ("Add member to role", "Add service principal credentials")
+| project TimeGenerated, ActivityDisplayName, InitiatedBy, TargetResources, Result, CorrelationId
+| order by TimeGenerated desc
