@@ -1,0 +1,21 @@
+title: Windows Security Audit Log Cleared
+id: 92cd9dd2-23ea-4c72-bb13-5e5a01f97420
+status: test
+description: Detects a Windows Security audit log clear event for investigation.
+references:
+  - https://attack.mitre.org/techniques/T1070/001/
+author: Cybersecurity Analyst Portfolio
+date: 2026/12/11
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 1102
+  condition: selection
+falsepositives:
+  - Authorized administrative maintenance or log retention activity
+level: high
+tags:
+  - attack.defense-evasion
+  - attack.t1070.001
