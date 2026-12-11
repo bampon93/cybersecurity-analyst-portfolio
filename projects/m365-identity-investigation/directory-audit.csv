@@ -1,0 +1,4 @@
+Timestamp,Activity,InitiatedBy,Target,Result,Scenario
+2026-11-21T09:12:00Z,Add member to role,unknown.admin@example.invalid,Privileged Role Administrator,Success,Synthetic role assignment
+2026-11-21T09:15:00Z,Add service principal credentials,unknown.admin@example.invalid,inventory-helper,Success,Synthetic credential change
+2026-11-21T08:15:00Z,Update user,approved.admin@example.invalid,alex.taylor@example.invalid,Success,Fictional approved profile update
