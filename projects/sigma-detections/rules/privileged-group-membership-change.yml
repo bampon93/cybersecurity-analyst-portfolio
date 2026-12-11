@@ -1,0 +1,30 @@
+title: User Added to a Common Privileged Windows Group
+id: 3a076fa6-3bb5-4fe6-b6f7-a9f94b7f6ee2
+status: test
+description: Detects a member being added to selected high-privilege Windows groups.
+references:
+  - https://attack.mitre.org/techniques/T1098/
+author: Cybersecurity Analyst Portfolio
+date: 2026/12/11
+logsource:
+  product: windows
+  service: security
+detection:
+  event_global_group:
+    EventID: 4728
+    TargetUserName:
+      - Domain Admins
+      - Enterprise Admins
+  event_local_group:
+    EventID: 4732
+    TargetUserName:
+      - Administrators
+      - Remote Desktop Users
+  condition: event_global_group or event_local_group
+falsepositives:
+  - Approved access request or administrator onboarding
+level: high
+tags:
+  - attack.persistence
+  - attack.privilege-escalation
+  - attack.t1098
