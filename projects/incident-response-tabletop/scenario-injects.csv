@@ -1,0 +1,7 @@
+ElapsedMinutes,Inject,NewInformation,DecisionPrompt,ExpectedArtifact
+0,Initial alert,Unusual sign-in followed by privileged role assignment,What is the initial severity and who needs notification?,Initial triage note
+10,Identity context,User reports they did not approve the sign-in; MFA result is not yet available,What evidence should be preserved and what should be checked next?,Evidence and scope checklist
+20,Expanded scope,Service-principal credentials were changed by an unfamiliar synthetic actor,How will the team assess application access and blast radius?,Scope and owner map
+30,Business impact,The application supports a time-sensitive internal workflow,What containment options reduce risk while preserving essential service?,Decision log with tradeoffs
+40,Recovery,Identity team confirms a role assignment lacks a matching change record,What are the recovery, monitoring, and communications steps?,Action plan
+50,Closeout,No further injects; participants review decisions,Which improvements need owners and due dates?,After-action report
