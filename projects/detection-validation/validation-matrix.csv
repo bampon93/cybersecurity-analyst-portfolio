@@ -1,0 +1,9 @@
+CaseID,Scenario,RelevantDetection,ExpectedResult,Why,ValidationGap
+VAL-001,Five failed logons for one user and source within ten minutes,Sentinel repeated failures query,Alert for review,Threshold behavior should surface a burst,Confirm actual event fields and threshold against baseline
+VAL-002,One isolated failed logon,Sentinel repeated failures query,No alert,Single failures are common and need context,Confirm summarization window
+VAL-003,Successful sign-in after a repeated failure burst,Sentinel success-after-failures query,Alert for review,May indicate accepted credentials after a burst,Check MFA device and network context
+VAL-004,Approved service account task from managed endpoint,Encoded PowerShell hunt,No alert or documented exception,Known administration should not be treated as malicious solely by process name,Verify signer owner parent process and change approval
+VAL-005,Office process starts encoded PowerShell,Threat hunting KQL,Return for investigation,Unusual parent-child chain merits review,Inspect document script contents and process ancestry
+VAL-006,Approved administrator added to a privileged group with change record,Privileged group Sigma rule,Alert then close with documented rationale,The rule should provide visibility while allowing authorized work,Map event fields and correlate change record
+VAL-007,Unapproved privileged group change,Privileged group Sigma rule,High-priority alert,Unexpected access change has elevated impact,Confirm target group initiating account and scope
+VAL-008,Security audit log cleared during unrelated maintenance,Clear-log Sigma rule,Alert then validate,Log clearing may be authorized but reduces visibility,Check maintenance record and other log sources
