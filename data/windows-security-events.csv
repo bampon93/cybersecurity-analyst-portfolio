@@ -1,0 +1,13 @@
+Timestamp,EventID,Computer,Account,IpAddress,Activity,Scenario
+2026-11-18T09:00:00Z,4625,DEMO-WS01,alex.taylor,198.51.100.24,Failed logon,Repeated authentication failures
+2026-11-18T09:01:00Z,4625,DEMO-WS01,alex.taylor,198.51.100.24,Failed logon,Repeated authentication failures
+2026-11-18T09:02:00Z,4625,DEMO-WS01,alex.taylor,198.51.100.24,Failed logon,Repeated authentication failures
+2026-11-18T09:03:00Z,4625,DEMO-WS01,alex.taylor,198.51.100.24,Failed logon,Repeated authentication failures
+2026-11-18T09:04:00Z,4625,DEMO-WS01,alex.taylor,198.51.100.24,Failed logon,Repeated authentication failures
+2026-11-18T09:06:00Z,4624,DEMO-WS01,alex.taylor,198.51.100.24,Successful logon after failures,Repeated authentication failures
+2026-11-18T09:08:00Z,4720,DEMO-DC01,helpdesk.temp,203.0.113.10,User account created,Unexpected account change
+2026-11-18T09:10:00Z,4732,DEMO-DC01,helpdesk.temp,203.0.113.10,Member added to local Administrators,Unexpected privilege change
+2026-11-18T09:13:00Z,1102,DEMO-DC01,system,203.0.113.10,Security audit log cleared,Log clearing
+2026-11-18T09:20:00Z,4688,DEMO-WS02,alex.taylor,198.51.100.24,PowerShell launched with encoded command,Suspicious process launch
+2026-11-18T08:10:00Z,4624,DEMO-WS03,svc_backup,192.0.2.18,Successful logon,Expected service activity
+2026-11-18T08:12:00Z,4625,DEMO-WS03,svc_backup,192.0.2.18,Failed logon,Expected service activity
